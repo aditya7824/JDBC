@@ -1,0 +1,31 @@
+Java Database Connection (JDBC)
+-------------------------------
+
+a. mysql jar file: https://repo1.maven.org/maven2/com/mysql/mysql-connector-j/8.0.33/mysql-connector-j-8.0.33.jar
+
+1. import packages: import java.sql.*;
+
+2. load, register the driver: Class.forName("com.mysql.cj.jdbc.Driver");
+
+3. establish a connection: Connection con = DriverManager.getConnection(url, user, password);
+
+4. create a statement: statement, prepared statement
+
+    - Statement st = con.createStatement();
+    - PreparedStatement pst = con.prepareStatement(query);
+
+5. execute the statement:
+
+    - ResultSet rs = st.executeQuery(query);  // DQL
+    - int count = pst.executeUpdate();  // DML, returns the no of rows affected
+
+6. handle the result set:
+
+    - rs.getInt(index); rs.getString(index);
+    - rs.next();
+
+7. close all the connections: st.close(); con.close();
+
+8. Data Access Object (DAO) Layer: Its better to write JDBC code in a separate class to ensure that the code is clean.
+
+Note: handle all the checked exceptions using (try - catch / throws)
